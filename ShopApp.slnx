@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ShopApp.Domain/ShopApp.Domain.csproj" />
+  <Project Path="ShopApp.Application/ShopApp.Application.csproj" />
+  <Project Path="ShopApp.Infrastructure/ShopApp.Infrastructure.csproj" />
+  <Project Path="ShopApp.ConsoleApp/ShopApp.ConsoleApp.csproj" />
+</Solution>
