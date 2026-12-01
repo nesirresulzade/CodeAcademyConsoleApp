@@ -9,5 +9,9 @@ namespace ShopApp.Application.Constants
         public const string InvalidId = "Id sifirdan boyuk olmalidir.";
         public const string CategoryNotFound = "Kateqoriya tapilmadi.";
         public const string CategoryHasProducts = "Bu kateqoriyaya bagli mehsul var. Kateqoriyani silmek mumkun deyil.";
+        public const string EmptyProductName = "Mehsul adi bos ola bilmez.";
+        public const string NegativeProductCount = "Mehsulun sayi menfi ola bilmez.";
+        public const string NegativeProductPrice = "Mehsulun qiymeti menfi ola bilmez.";
+        public const string ProductNotFound = "Mehsul tapilmadi.";
     }
 }
