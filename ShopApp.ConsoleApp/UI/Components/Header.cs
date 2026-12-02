@@ -1,4 +1,4 @@
-﻿using ShopApp.ConsoleApp.UI.Constants;
+using ShopApp.ConsoleApp.UI.Constants;
 
 namespace ShopApp.ConsoleApp.UI.Components
 {
@@ -7,8 +7,6 @@ namespace ShopApp.ConsoleApp.UI.Components
         public static void Show(string title)
         {
             Console.WriteLine(ConsoleColors.Primary);
-
-            Console.WriteLine(new string('━', 50));
 
             Console.WriteLine("                    SHOPAPP");
 

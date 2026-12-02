@@ -1,7 +1,4 @@
-﻿using ShopApp.Domain.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using ShopApp.Domain.Models;
 
 namespace ShopApp.Application.Interfaces.Repository
 {
@@ -10,7 +7,7 @@ namespace ShopApp.Application.Interfaces.Repository
         void Add(T entity);
         void Update(T entity);
         void Delete(T entity);
-        T? GetbyId(int id);
+        T? GetById(int id);
         List<T> GetAll();
     }
 }

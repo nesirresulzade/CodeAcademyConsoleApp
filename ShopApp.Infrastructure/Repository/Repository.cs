@@ -14,6 +14,8 @@ namespace ShopApp.Infrastructure.Repository
             _entities = entities;
         }
 
+        protected bool Any(Func<T, bool> predicate) => _entities.Any(predicate);
+
         public void Add(T entity)
         {
             if (_entities.Contains(entity))
@@ -35,7 +37,7 @@ namespace ShopApp.Infrastructure.Repository
             _entities.Remove(FindExisting(entity.Id));
         }
 
-        public T? GetbyId(int id)
+        public T? GetById(int id)
         {
             return _entities.Find(entity => entity.Id == id);
         }
@@ -47,7 +49,7 @@ namespace ShopApp.Infrastructure.Repository
 
         private T FindExisting(int id)
         {
-            return GetbyId(id) ?? throw new KeyNotFoundException($"Id {id} ilə obyekt tapılmadı.");
+            return GetById(id) ?? throw new KeyNotFoundException($"Id {id} ilə obyekt tapılmadı.");
         }
     }
 }

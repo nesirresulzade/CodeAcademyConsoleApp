@@ -4,7 +4,7 @@ namespace ShopApp.Infrastructure.Data
 {
     public class AppDbContext
     {
-        public List<Category> Categories { get; } = new();
-        public List<Product> Products { get; } = new();
+        internal List<Category> Categories { get; } = new();
+        internal List<Product> Products { get; } = new();
     }
 }

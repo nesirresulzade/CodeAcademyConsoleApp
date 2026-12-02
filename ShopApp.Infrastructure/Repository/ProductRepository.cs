@@ -12,6 +12,11 @@ namespace ShopApp.Infrastructure.Repository
         {
         }
 
+        public bool HasProductsInCategory(int categoryId)
+        {
+            return Any(product => product.Category.Id == categoryId);
+        }
+
         protected override void CopyChanges(Product source, Product target)
         {
             target.Name = source.Name;
