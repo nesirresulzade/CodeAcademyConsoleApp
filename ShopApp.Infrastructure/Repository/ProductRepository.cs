@@ -1,4 +1,4 @@
-﻿
+
 
 using ShopApp.Application.Interfaces.Repository;
 using ShopApp.Domain.Models;
@@ -8,7 +8,7 @@ namespace ShopApp.Infrastructure.Repository
 {
     public class ProductRepository : Repository<Product>, IProductRepository
     {
-        public ProductRepository(AppDbContext context) : base(context, context.Products)
+        public ProductRepository(AppDbContext context) : base(context.Products)
         {
         }
 

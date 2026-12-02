@@ -1,4 +1,4 @@
-﻿using ShopApp.Application.Interfaces.Repository;
+using ShopApp.Application.Interfaces.Repository;
 using ShopApp.Application.Constants;
 using ShopApp.Application.Exceptions;
 using ShopApp.Application.Extensions;
@@ -20,7 +20,7 @@ namespace ShopApp.Application.Services
         public Product CreateProduct(string name, int count, decimal price, int categoryId)
         {
             var category = ValidateProductDetails(name, count, price, categoryId);
-            var product = new Product(0, name.Trim(), count, price, category);
+            var product = new Product(name.Trim(), count, price, category);
 
             _productRepository.Add(product);
             return product;

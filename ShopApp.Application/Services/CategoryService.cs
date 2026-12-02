@@ -1,4 +1,4 @@
-﻿using ShopApp.Application.Constants;
+using ShopApp.Application.Constants;
 using ShopApp.Application.Exceptions;
 using ShopApp.Application.Extensions;
 using ShopApp.Application.Interfaces.Repository;
@@ -20,7 +20,7 @@ namespace ShopApp.Application.Services
         public Category CreateCategory(string name)
         {
             string validName = ValidateName(name);
-            var category = new Category(0, validName);
+            var category = new Category(validName);
             
             _categoryRepository.Add(category);
             return category;
