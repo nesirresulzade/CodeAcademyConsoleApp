@@ -1,4 +1,4 @@
-﻿
+
 
 using ShopApp.Application.Interfaces.Repository;
 using ShopApp.Domain.Models;
@@ -8,8 +8,13 @@ namespace ShopApp.Infrastructure.Repository
 {
     public class ProductRepository : Repository<Product>, IProductRepository
     {
-        public ProductRepository(AppDbContext context) : base(context, context.Products)
+        public ProductRepository(AppDbContext context) : base(context.Products)
         {
+        }
+
+        public bool HasProductsInCategory(int categoryId)
+        {
+            return Any(product => product.Category.Id == categoryId);
         }
 
         protected override void CopyChanges(Product source, Product target)

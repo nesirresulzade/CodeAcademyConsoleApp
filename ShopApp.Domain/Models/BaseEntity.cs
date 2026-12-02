@@ -1,16 +1,14 @@
-﻿namespace ShopApp.Domain.Models
+namespace ShopApp.Domain.Models
 {
     public abstract class BaseEntity
     {
-        private static int _counter = 0;
-        protected BaseEntity(string name)
+        private static int _counter;
+        protected BaseEntity()
         {
-            Id = ++_counter;
-            Name = name;
+            Id = Interlocked.Increment(ref _counter);
         }
 
-        public int Id { get; private set; }
-        public string Name { get; set; }
-        public DateTime CreatedDate { get; set; }= DateTime.Now;
+        public int Id { get; }
+        public DateTime CreatedDate { get; } = DateTime.Now;
     }
 }

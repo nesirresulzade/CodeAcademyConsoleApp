@@ -1,12 +1,14 @@
-﻿using ShopApp.Application.Interfaces.Repository;
+using ShopApp.Application.Interfaces.Repository;
 using ShopApp.Application.Constants;
 using ShopApp.Application.Exceptions;
 using ShopApp.Application.Extensions;
 using ShopApp.Domain.Models;
 
+using ShopApp.Application.Interfaces.Services;
+
 namespace ShopApp.Application.Services
 {
-    public class ProductService
+    public class ProductService : IProductService
     {
         private readonly IProductRepository _productRepository;
         private readonly ICategoryRepository _categoryRepository;
@@ -20,7 +22,7 @@ namespace ShopApp.Application.Services
         public Product CreateProduct(string name, int count, decimal price, int categoryId)
         {
             var category = ValidateProductDetails(name, count, price, categoryId);
-            var product = new Product(0, name.Trim(), count, price, category);
+            var product = new Product(name.Trim(), count, price, category);
 
             _productRepository.Add(product);
             return product;
@@ -33,7 +35,7 @@ namespace ShopApp.Application.Services
                 throw new BusinessException(Messages.InvalidId);
             }
 
-            return _productRepository.GetbyId(id)
+            return _productRepository.GetById(id)
                 ?? throw new BusinessException(Messages.ProductNotFound);
         }
 
@@ -45,33 +47,23 @@ namespace ShopApp.Application.Services
 
         private Category ValidateProductDetails(string name, int count, decimal price, int categoryId)
         {
-            if (name.IsBlank())
-            {
-                throw new BusinessException(Messages.EmptyProductName);
-            }
-
-            if (count < 0)
-            {
-                throw new BusinessException(Messages.NegativeProductCount);
-            }
-
-            if (price < 0)
-            {
-                throw new BusinessException(Messages.NegativeProductPrice);
-            }
+            ShopValidation.ProductName(name);
+            ShopValidation.Count(count);
+            ShopValidation.Price(price);
 
             if (categoryId <= 0)
             {
                 throw new BusinessException(Messages.InvalidId);
             }
 
-            return _categoryRepository.GetbyId(categoryId)
+            return _categoryRepository.GetById(categoryId)
                 ?? throw new BusinessException(Messages.CategoryNotFound);
         }
 
         public void UpdateProduct(int id ,string name , int count , decimal price , int categoryId)
         {
             var product = GetProductById(id);
+            if (string.IsNullOrEmpty(name)) name = product.Name;
             var category = ValidateProductDetails(name, count, price, categoryId);
 
             product.Name = name.Trim();

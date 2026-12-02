@@ -1,5 +1,4 @@
-﻿using ShopApp.ConsoleApp.UI.Constants;
-using ShopApp.Domain.Entities;
+using ShopApp.ConsoleApp.UI.Constants;
 using ShopApp.Domain.Models;
 
 namespace ShopApp.ConsoleApp.UI.Components
@@ -7,13 +6,13 @@ namespace ShopApp.ConsoleApp.UI.Components
     public static class Table
     {
         public static void ShowCategories(
-            List<Category> categories)
+            List<Category> categories, string emptyMessage = "Kateqoriya siyahisi bosdur!")
         {
             if (categories.Count == 0)
             {
                 Console.WriteLine(
                     $"{ConsoleColors.Warning}" +
-                    "Kateqoriya siyahisi bosdur!" +
+                    emptyMessage +
                     $"{ConsoleColors.Reset}"
                 );
 
@@ -48,13 +47,13 @@ namespace ShopApp.ConsoleApp.UI.Components
         }
 
         public static void ShowProducts(
-            List<Product> products)
+            List<Product> products, string emptyMessage = "Mehsul siyahisi bosdur!")
         {
             if (products.Count == 0)
             {
                 Console.WriteLine(
                     $"{ConsoleColors.Warning}" +
-                    "Mehsul siyahisi bosdur!" +
+                    emptyMessage +
                     $"{ConsoleColors.Reset}"
                 );
 
@@ -91,7 +90,7 @@ namespace ShopApp.ConsoleApp.UI.Components
 
                 Console.WriteLine(
                     $"{product.Price,-15:F2} " +
-                    $"{product.Category.Name,-20}"
+                    $"{product.Category.Name,-20} {product.CreatedDate:dd.MM.yyyy}"
                 );
             }
 

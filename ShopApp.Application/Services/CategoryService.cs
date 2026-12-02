@@ -1,12 +1,14 @@
-﻿using ShopApp.Application.Constants;
+using ShopApp.Application.Constants;
 using ShopApp.Application.Exceptions;
 using ShopApp.Application.Extensions;
 using ShopApp.Application.Interfaces.Repository;
 using ShopApp.Domain.Models;
 
+using ShopApp.Application.Interfaces.Services;
+
 namespace ShopApp.Application.Services
 {
-    public class CategoryService
+    public class CategoryService : ICategoryService
     {
         private readonly ICategoryRepository _categoryRepository;
         private readonly IProductRepository _productRepository;
@@ -19,8 +21,8 @@ namespace ShopApp.Application.Services
 
         public Category CreateCategory(string name)
         {
-            string validName = ValidateName(name);
-            var category = new Category(0, validName);
+            string validName = ShopValidation.CategoryName(name);
+            var category = new Category(validName);
             
             _categoryRepository.Add(category);
             return category;
@@ -32,15 +34,14 @@ namespace ShopApp.Application.Services
             {
                 throw new BusinessException(Messages.InvalidId);
             }
-            return _categoryRepository.GetbyId(id) ?? throw new BusinessException(Messages.CategoryNotFound);
+            return _categoryRepository.GetById(id) ?? throw new BusinessException(Messages.CategoryNotFound);
         }
 
         public void UpdateCategory(int id,string name)
         {
             var category = GetCategoryById(id);
-            string validName = ValidateName(name);
-
-            category.Name = validName;
+            if (string.IsNullOrEmpty(name)) return;
+            category.Name = ShopValidation.CategoryName(name);
             _categoryRepository.Update(category);
         }
 
@@ -48,7 +49,7 @@ namespace ShopApp.Application.Services
         {
             var category = GetCategoryById(id);
 
-            bool hasProducts = _productRepository.GetAll().Any(product => product.Category.Id == id);
+            bool hasProducts = _productRepository.HasProductsInCategory(id);
 
             if (hasProducts)
             {
@@ -81,13 +82,5 @@ namespace ShopApp.Application.Services
                 .ToList();
         }
 
-        private static string ValidateName(string name)
-        {
-            if (name.IsBlank())
-            {
-                throw new BusinessException(Messages.EmptyCategoryName);
-            }
-            return name.Trim();
-        }
     }
 }

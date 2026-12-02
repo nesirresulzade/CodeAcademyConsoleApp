@@ -1,4 +1,5 @@
-﻿using ShopApp.ConsoleApp.UI.Constants;
+using ShopApp.ConsoleApp.UI.Constants;
+using ShopApp.ConsoleApp.UI.Extensions;
 
 namespace ShopApp.ConsoleApp.UI.Components
 {
@@ -8,11 +9,7 @@ namespace ShopApp.ConsoleApp.UI.Components
         {
             Header.Show("MAIN MENU");
 
-            Console.WriteLine(
-                $"{ConsoleColors.Primary}" +
-                "CATEGORY MANAGEMENT" +
-                $"{ConsoleColors.Reset}"
-            );
+            Console.WriteLine("CATEGORY MANAGEMENT".WithColor(ConsoleColors.Primary));
 
             Console.WriteLine("01. Create category");
             Console.WriteLine("02. Update category");
@@ -24,11 +21,7 @@ namespace ShopApp.ConsoleApp.UI.Components
 
             Console.WriteLine();
 
-            Console.WriteLine(
-                $"{ConsoleColors.Secondary}" +
-                "PRODUCT MANAGEMENT" +
-                $"{ConsoleColors.Reset}"
-            );
+            Console.WriteLine("PRODUCT MANAGEMENT".WithColor(ConsoleColors.Secondary));
 
             Console.WriteLine("08. Create product");
             Console.WriteLine("09. Update product");
@@ -41,19 +34,11 @@ namespace ShopApp.ConsoleApp.UI.Components
 
             Console.WriteLine();
 
-            Console.WriteLine(
-                $"{ConsoleColors.Error}" +
-                "00. Exit application" +
-                $"{ConsoleColors.Reset}"
-            );
+            Console.WriteLine("00. Exit application".WithColor(ConsoleColors.Error));
 
             Console.WriteLine();
 
-            Console.Write(
-                $"{ConsoleColors.Success}" +
-                "Select operation: " +
-                $"{ConsoleColors.Reset}"
-            );
+            Console.Write("Select operation: ".WithColor(ConsoleColors.Success));
         }
     }
 }

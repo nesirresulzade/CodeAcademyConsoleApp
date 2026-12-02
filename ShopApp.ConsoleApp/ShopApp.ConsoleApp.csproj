@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="../ShopApp.Domain/ShopApp.Domain.csproj" />
     <ProjectReference Include="../ShopApp.Application/ShopApp.Application.csproj" />
     <ProjectReference Include="../ShopApp.Infrastructure/ShopApp.Infrastructure.csproj" />
   </ItemGroup>

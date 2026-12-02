@@ -1,28 +1,26 @@
-﻿
+
 
 using ShopApp.Application.Interfaces.Repository;
 using ShopApp.Domain.Models;
-using ShopApp.Infrastructure.Data;
 
 namespace ShopApp.Infrastructure.Repository
 {
     public abstract class Repository<T> : IRepository<T> where T : BaseEntity
     {
-        private readonly AppDbContext _context;
         private readonly List<T> _entities;
 
-        protected Repository(AppDbContext context, List<T> entities)
+        protected Repository(List<T> entities)
         {
-            _context = context;
             _entities = entities;
         }
+
+        protected bool Any(Func<T, bool> predicate) => _entities.Any(predicate);
 
         public void Add(T entity)
         {
             if (_entities.Contains(entity))
                 throw new InvalidOperationException("Obyekt artıq siyahıdadır.");
 
-            entity.Id = _context.NextId();
             _entities.Add(entity);
         }
 
@@ -39,7 +37,7 @@ namespace ShopApp.Infrastructure.Repository
             _entities.Remove(FindExisting(entity.Id));
         }
 
-        public T? GetbyId(int id)
+        public T? GetById(int id)
         {
             return _entities.Find(entity => entity.Id == id);
         }
@@ -51,7 +49,7 @@ namespace ShopApp.Infrastructure.Repository
 
         private T FindExisting(int id)
         {
-            return GetbyId(id) ?? throw new KeyNotFoundException($"Id {id} ilə obyekt tapılmadı.");
+            return GetById(id) ?? throw new KeyNotFoundException($"Id {id} ilə obyekt tapılmadı.");
         }
     }
 }
