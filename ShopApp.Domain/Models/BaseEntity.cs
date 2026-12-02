@@ -1,16 +1,15 @@
-﻿
-
-namespace ShopApp.Domain.Models
+﻿namespace ShopApp.Domain.Models
 {
     public abstract class BaseEntity
     {
-        protected BaseEntity(int id, string name)
+        private static int _counter = 0;
+        protected BaseEntity(string name)
         {
-            Id = id;
+            Id = ++_counter;
             Name = name;
         }
 
-        public int Id { get; set; }
+        public int Id { get; private set; }
         public string Name { get; set; }
         public DateTime CreatedDate { get; set; }= DateTime.Now;
     }
