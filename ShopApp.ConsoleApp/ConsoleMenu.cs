@@ -23,16 +23,17 @@ internal sealed class ConsoleMenu(CategoryController categories, ProductControll
             Menu.Show();
             string? input = Console.ReadLine();
             if (input is null) return;
-            if (!int.TryParse(input, out int operation) || operation is < 0 or > 15)
+            if (!int.TryParse(input, out int number) || !Enum.IsDefined((MenuOption)number))
             {
                 Console.WriteLine("0–15 arasında əməliyyat nömrəsi daxil edin.");
                 continue;
             }
 
-            if (operation == 0) return;
+            var operation = (MenuOption)number;
+            if (operation == MenuOption.Exit) return;
             try
             {
-                if (operation <= 7)
+                if (operation <= MenuOption.GetAllCategories)
                     categories.Execute(operation);
                 else
                     products.Execute(operation);

@@ -4,6 +4,7 @@ namespace ShopApp.Application.Interfaces.Services;
 
 public interface IProductService
 {
+    string ValidateName(string name, int? currentId = null);
     Product CreateProduct(string name, int count, decimal price, int categoryId);
     Product GetProductById(int id);
     void DeleteProductById(int id);

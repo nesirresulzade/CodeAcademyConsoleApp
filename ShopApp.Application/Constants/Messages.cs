@@ -1,4 +1,4 @@
-﻿
+
 
 namespace ShopApp.Application.Constants
 {
@@ -7,6 +7,8 @@ namespace ShopApp.Application.Constants
         public const string EmptyCategoryName = "Kateqoriya adi bos ola bilmez.";
         public const string EmptySearchText = "Axtarıs metni bos ola bilmez.";
         public const string InvalidId = "Id sifirdan boyuk olmalidir.";
+        public const string DuplicateCategoryName = "Bu adda kateqoriya artıq mövcuddur.";
+        public const string DuplicateProductName = "Bu adda məhsul artıq mövcuddur.";
         public const string CategoryNotFound = "Kateqoriya tapilmadi.";
         public const string CategoryHasProducts = "Bu kateqoriyaya bagli mehsul var. Kateqoriyani silmek mumkun deyil.";
         public const string EmptyProductName = "Mehsul adi bos ola bilmez.";
