@@ -19,10 +19,22 @@ namespace ShopApp.Application.Services
             _categoryRepository = categoryRepository;
         }
 
+        public string ValidateName(string name, int? currentId = null)
+        {
+            string validName = ShopValidation.ProductName(name);
+            if (_productRepository.GetAll().Any(product => product.Id != currentId &&
+                string.Equals(product.Name, validName, StringComparison.CurrentCultureIgnoreCase)))
+            {
+                throw new BusinessException(Messages.DuplicateProductName);
+            }
+            return validName;
+        }
+
         public Product CreateProduct(string name, int count, decimal price, int categoryId)
         {
-            var category = ValidateProductDetails(name, count, price, categoryId);
-            var product = new Product(name.Trim(), count, price, category);
+            string validName = ValidateName(name);
+            var category = ValidateProductDetails(count, price, categoryId);
+            var product = new Product(validName, count, price, category);
 
             _productRepository.Add(product);
             return product;
@@ -45,9 +57,8 @@ namespace ShopApp.Application.Services
             _productRepository.Delete(product);
         }
 
-        private Category ValidateProductDetails(string name, int count, decimal price, int categoryId)
+        private Category ValidateProductDetails(int count, decimal price, int categoryId)
         {
-            ShopValidation.ProductName(name);
             ShopValidation.Count(count);
             ShopValidation.Price(price);
 
@@ -64,9 +75,10 @@ namespace ShopApp.Application.Services
         {
             var product = GetProductById(id);
             if (string.IsNullOrEmpty(name)) name = product.Name;
-            var category = ValidateProductDetails(name, count, price, categoryId);
+            string validName = ValidateName(name, id);
+            var category = ValidateProductDetails(count, price, categoryId);
 
-            product.Name = name.Trim();
+            product.Name = validName;
             product.Count = count;
             product.Price = price;
             product.Category = category;

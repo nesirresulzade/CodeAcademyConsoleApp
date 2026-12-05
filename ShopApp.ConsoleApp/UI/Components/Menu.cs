@@ -11,30 +11,30 @@ namespace ShopApp.ConsoleApp.UI.Components
 
             Console.WriteLine("CATEGORY MANAGEMENT".WithColor(ConsoleColors.Primary));
 
-            Console.WriteLine("01. Create category");
-            Console.WriteLine("02. Update category");
-            Console.WriteLine("03. Delete category by ID");
-            Console.WriteLine("04. Get category by ID");
-            Console.WriteLine("05. Sort categories by name");
-            Console.WriteLine("06. Search categories by name");
-            Console.WriteLine("07. Get all categories");
+            Console.WriteLine($"{(int)MenuOption.CreateCategory:D2}. Create category");
+            Console.WriteLine($"{(int)MenuOption.UpdateCategory:D2}. Update category");
+            Console.WriteLine($"{(int)MenuOption.DeleteCategoryById:D2}. Delete category by ID");
+            Console.WriteLine($"{(int)MenuOption.GetCategoryById:D2}. Get category by ID");
+            Console.WriteLine($"{(int)MenuOption.SortCategoriesByName:D2}. Sort categories by name");
+            Console.WriteLine($"{(int)MenuOption.SearchCategoriesByName:D2}. Search categories by name");
+            Console.WriteLine($"{(int)MenuOption.GetAllCategories:D2}. Get all categories");
 
             Console.WriteLine();
 
             Console.WriteLine("PRODUCT MANAGEMENT".WithColor(ConsoleColors.Secondary));
 
-            Console.WriteLine("08. Create product");
-            Console.WriteLine("09. Update product");
-            Console.WriteLine("10. Delete product by ID");
-            Console.WriteLine("11. Get product by ID");
-            Console.WriteLine("12. Search products by name");
-            Console.WriteLine("13. Filter products by category");
-            Console.WriteLine("14. Sort products by price");
-            Console.WriteLine("15. Get all products");
+            Console.WriteLine($"{(int)MenuOption.CreateProduct:D2}. Create product");
+            Console.WriteLine($"{(int)MenuOption.UpdateProduct:D2}. Update product");
+            Console.WriteLine($"{(int)MenuOption.DeleteProductById:D2}. Delete product by ID");
+            Console.WriteLine($"{(int)MenuOption.GetProductById:D2}. Get product by ID");
+            Console.WriteLine($"{(int)MenuOption.SearchProductsByName:D2}. Search products by name");
+            Console.WriteLine($"{(int)MenuOption.FilterProductsByCategoryName:D2}. Filter products by category");
+            Console.WriteLine($"{(int)MenuOption.SortProductsByPrice:D2}. Sort products by price");
+            Console.WriteLine($"{(int)MenuOption.GetAllProducts:D2}. Get all products");
 
             Console.WriteLine();
 
-            Console.WriteLine("00. Exit application".WithColor(ConsoleColors.Error));
+            Console.WriteLine($"{(int)MenuOption.Exit:D2}. Exit application".WithColor(ConsoleColors.Error));
 
             Console.WriteLine();
 

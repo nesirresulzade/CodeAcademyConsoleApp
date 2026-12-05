@@ -7,39 +7,39 @@ namespace ShopApp.ConsoleApp.Controllers;
 
 internal sealed class ProductController(IProductService service, ICategoryService categories)
 {
-    public void Execute(int operation)
+    public void Execute(MenuOption operation)
     {
         switch (operation)
         {
-            case 8:
-                var product = service.CreateProduct(ConsoleInput.Read("Ad", ShopValidation.ProductName),
+            case MenuOption.CreateProduct:
+                var product = service.CreateProduct(ConsoleInput.Read("Ad", name => service.ValidateName(name)),
                     ConsoleInput.ReadInteger("Say", ShopValidation.Count), ConsoleInput.ReadPrice(), ConsoleInput.ReadInteger("Kateqoriya Id", categories.GetCategoryById).Id);
                 Table.ShowProducts([product]);
                 break;
-            case 9:
+            case MenuOption.UpdateProduct:
                 var existing = ConsoleInput.ReadInteger("Məhsul Id", service.GetProductById);
-                string name = ConsoleInput.ReadName(existing.Name, ShopValidation.ProductName);
+                string name = ConsoleInput.ReadName(existing.Name, value => service.ValidateName(value, existing.Id));
                 service.UpdateProduct(existing.Id, name,
                     ConsoleInput.ReadInteger("Say", ShopValidation.Count), ConsoleInput.ReadPrice(), ConsoleInput.ReadInteger("Kateqoriya Id", categories.GetCategoryById).Id);
                 Console.WriteLine("Məhsul yeniləndi.");
                 break;
-            case 10:
+            case MenuOption.DeleteProductById:
                 ConsoleInput.ReadIdAndExecute("Məhsul Id", service.DeleteProductById);
                 Console.WriteLine("Məhsul silindi.");
                 break;
-            case 11:
+            case MenuOption.GetProductById:
                 Table.ShowProducts([ConsoleInput.ReadInteger("Məhsul Id", service.GetProductById)]);
                 break;
-            case 12:
+            case MenuOption.SearchProductsByName:
                 Table.ShowProducts(service.SearchProductsByName(ConsoleInput.Read("Axtarış", text => ShopValidation.RequiredText(text, Messages.EmptySearchText))), "Uyğun məhsul tapılmadı.");
                 break;
-            case 13:
+            case MenuOption.FilterProductsByCategoryName:
                 Table.ShowProducts(service.FilterProductsByCategoryName(ConsoleInput.Read("Kateqoriya adı", text => ShopValidation.RequiredText(text, Messages.EmptyCategoryName))), "Uyğun məhsul tapılmadı.");
                 break;
-            case 14:
+            case MenuOption.SortProductsByPrice:
                 Table.ShowProducts(service.SortProductsByPrice());
                 break;
-            case 15:
+            case MenuOption.GetAllProducts:
                 Table.ShowProducts(service.GetAllProducts());
                 break;
         }

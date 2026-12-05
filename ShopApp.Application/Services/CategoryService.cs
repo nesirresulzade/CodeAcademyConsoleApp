@@ -19,9 +19,20 @@ namespace ShopApp.Application.Services
             _productRepository = productRepository;
         }
 
-        public Category CreateCategory(string name)
+        public string ValidateName(string name, int? currentId = null)
         {
             string validName = ShopValidation.CategoryName(name);
+            if (_categoryRepository.GetAll().Any(category => category.Id != currentId &&
+                string.Equals(category.Name, validName, StringComparison.CurrentCultureIgnoreCase)))
+            {
+                throw new BusinessException(Messages.DuplicateCategoryName);
+            }
+            return validName;
+        }
+
+        public Category CreateCategory(string name)
+        {
+            string validName = ValidateName(name);
             var category = new Category(validName);
             
             _categoryRepository.Add(category);
@@ -41,7 +52,7 @@ namespace ShopApp.Application.Services
         {
             var category = GetCategoryById(id);
             if (string.IsNullOrEmpty(name)) return;
-            category.Name = ShopValidation.CategoryName(name);
+            category.Name = ValidateName(name, id);
             _categoryRepository.Update(category);
         }
 
