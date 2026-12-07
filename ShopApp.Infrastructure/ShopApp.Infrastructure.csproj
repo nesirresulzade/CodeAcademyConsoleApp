@@ -9,4 +9,9 @@
     <ProjectReference Include="../ShopApp.Domain/ShopApp.Domain.csproj" />
     <ProjectReference Include="../ShopApp.Application/ShopApp.Application.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/Repositories/Repository.cs" Link="Shared/Repositories/Repository.cs" />
+    <Compile Include="../Shared/Repositories/CategoryRepository.cs" Link="Shared/Repositories/CategoryRepository.cs" />
+    <Compile Include="../Shared/Repositories/ProductRepository.cs" Link="Shared/Repositories/ProductRepository.cs" />
+  </ItemGroup>
 </Project>
