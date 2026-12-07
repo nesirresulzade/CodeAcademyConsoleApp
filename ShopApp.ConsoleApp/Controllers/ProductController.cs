@@ -1,7 +1,7 @@
 using ShopApp.Application.Constants;
 using ShopApp.Application.Helpers;
 using ShopApp.ConsoleApp.Helpers;
-using ShopApp.Application.Interfaces.Services;
+using ShopApp.Application.Services;
 using ShopApp.ConsoleApp.UI.Components;
 
 namespace ShopApp.ConsoleApp.Controllers;

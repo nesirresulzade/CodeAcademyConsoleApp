@@ -5,8 +5,6 @@ using ShopApp.Application.Exceptions;
 using ShopApp.Application.Extensions;
 using ShopApp.Domain.Models;
 
-using ShopApp.Application.Interfaces.Services;
-
 namespace ShopApp.Application.Services
 {
     public class ProductService : IProductService

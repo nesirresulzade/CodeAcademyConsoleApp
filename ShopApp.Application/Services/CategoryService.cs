@@ -5,8 +5,6 @@ using ShopApp.Application.Extensions;
 using ShopApp.Application.Interfaces.Repository;
 using ShopApp.Domain.Models;
 
-using ShopApp.Application.Interfaces.Services;
-
 namespace ShopApp.Application.Services
 {
     public class CategoryService : ICategoryService

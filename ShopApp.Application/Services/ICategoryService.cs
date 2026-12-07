@@ -1,6 +1,6 @@
 using ShopApp.Domain.Models;
 
-namespace ShopApp.Application.Interfaces.Services;
+namespace ShopApp.Application.Services;
 
 public interface ICategoryService
 {
