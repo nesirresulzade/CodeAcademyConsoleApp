@@ -12,8 +12,8 @@
     <ProjectReference Include="../ShopApp.Infrastructure/ShopApp.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../Shared/Constants/ConsoleColors.cs" Link="Shared/Constants/ConsoleColors.cs" />
-    <Compile Include="../Shared/Extensions/ConsoleExtensions.cs" Link="Shared/Extensions/ConsoleExtensions.cs" />
-    <Compile Include="../Shared/Helpers/ConsoleInput.cs" Link="Shared/Helpers/ConsoleInput.cs" />
+    <Compile Include="../Shared/Constants/ConsoleColors.cs" Visible="false" />
+    <Compile Include="../Shared/Extensions/ConsoleExtensions.cs" Visible="false" />
+    <Compile Include="../Shared/Helpers/ConsoleInput.cs" Visible="false" />
   </ItemGroup>
 </Project>

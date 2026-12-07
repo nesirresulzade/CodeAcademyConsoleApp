@@ -9,11 +9,11 @@
     <ProjectReference Include="../ShopApp.Domain/ShopApp.Domain.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../Shared/Constants/Messages.cs" Link="Shared/Constants/Messages.cs" />
-    <Compile Include="../Shared/Extensions/StringExtensions.cs" Link="Shared/Extensions/StringExtensions.cs" />
-    <Compile Include="../Shared/Helpers/ShopValidation.cs" Link="Shared/Helpers/ShopValidation.cs" />
-    <Compile Include="../Shared/Repositories/IRepository.cs" Link="Shared/Repositories/IRepository.cs" />
-    <Compile Include="../Shared/Repositories/ICategoryRepository.cs" Link="Shared/Repositories/ICategoryRepository.cs" />
-    <Compile Include="../Shared/Repositories/IProductRepository.cs" Link="Shared/Repositories/IProductRepository.cs" />
+    <Compile Include="../Shared/Constants/Messages.cs" Visible="false" />
+    <Compile Include="../Shared/Extensions/StringExtensions.cs" Visible="false" />
+    <Compile Include="../Shared/Helpers/ShopValidation.cs" Visible="false" />
+    <Compile Include="../Shared/Repositories/IRepository.cs" Visible="false" />
+    <Compile Include="../Shared/Repositories/ICategoryRepository.cs" Visible="false" />
+    <Compile Include="../Shared/Repositories/IProductRepository.cs" Visible="false" />
   </ItemGroup>
 </Project>
