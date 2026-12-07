@@ -1,3 +1,4 @@
+using ShopApp.Application.Exceptions;
 using ShopApp.ConsoleApp.Controllers;
 using ShopApp.ConsoleApp.UI.Animations;
 using ShopApp.ConsoleApp.UI.Components;
@@ -20,12 +21,14 @@ internal sealed class ConsoleMenu(CategoryController categories, ProductControll
         using var topLine = TopLineAnimation.Start();
         while (true)
         {
-            Menu.Show();
+            bool hasCategories = categories.HasCategories;
+            Menu.Show(hasCategories);
             string? input = Console.ReadLine();
             if (input is null) return;
-            if (!int.TryParse(input, out int number) || !Enum.IsDefined((MenuOption)number))
+            if (!int.TryParse(input, out int number) || !Enum.IsDefined((MenuOption)number) ||
+                (!hasCategories && number >= (int)MenuOption.CreateProduct))
             {
-                Console.WriteLine("0–15 arasında əməliyyat nömrəsi daxil edin.");
+                Console.WriteLine("Menyuda göstərilən əməliyyat nömrələrindən birini daxil edin.");
                 continue;
             }
 
@@ -37,6 +40,10 @@ internal sealed class ConsoleMenu(CategoryController categories, ProductControll
                     categories.Execute(operation);
                 else
                     products.Execute(operation);
+            }
+            catch (BusinessException error)
+            {
+                Console.WriteLine(error.Message);
             }
             catch (OperationCanceledException)
             {

@@ -1,3 +1,4 @@
+using ShopApp.Application.Helpers;
 using ShopApp.Application.Interfaces.Repository;
 using ShopApp.Application.Constants;
 using ShopApp.Application.Exceptions;
@@ -78,6 +79,10 @@ namespace ShopApp.Application.Services
             string validName = ValidateName(name, id);
             var category = ValidateProductDetails(count, price, categoryId);
 
+            if (string.Equals(product.Name, validName, StringComparison.CurrentCultureIgnoreCase) &&
+                product.Count == count && product.Price == price && product.Category.Id == categoryId)
+                throw new BusinessException(Messages.UnchangedValues);
+
             product.Name = validName;
             product.Count = count;
             product.Price = price;
@@ -91,11 +96,12 @@ namespace ShopApp.Application.Services
             return _productRepository.GetAll();
         }
 
-        public List<Product> SortProductsByPrice()
+        public List<Product> SortProductsByPrice(bool descending = false)
         {
-            return GetAllProducts()
-                .OrderBy(product => product.Price)
-                .ToList();
+            var products = GetAllProducts();
+            return (descending
+                ? products.OrderByDescending(product => product.Price)
+                : products.OrderBy(product => product.Price)).ToList();
         }
 
         public List<Product> SearchProductsByName(string text)

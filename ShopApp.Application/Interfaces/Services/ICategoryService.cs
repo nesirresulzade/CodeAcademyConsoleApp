@@ -10,6 +10,6 @@ public interface ICategoryService
     void UpdateCategory(int id, string name);
     void DeleteCategoryById(int id);
     List<Category> GetAllCategories();
-    List<Category> SortCategoriesByName();
+    List<Category> SortCategoriesByName(bool descending = false);
     List<Category> SearchCategoriesByName(string text);
 }

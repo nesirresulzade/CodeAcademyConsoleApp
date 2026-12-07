@@ -1,3 +1,4 @@
+using ShopApp.Application.Helpers;
 using ShopApp.Application.Constants;
 using ShopApp.Application.Exceptions;
 using ShopApp.Application.Extensions;
@@ -51,8 +52,12 @@ namespace ShopApp.Application.Services
         public void UpdateCategory(int id,string name)
         {
             var category = GetCategoryById(id);
-            if (string.IsNullOrEmpty(name)) return;
-            category.Name = ValidateName(name, id);
+            if (string.IsNullOrEmpty(name)) name = category.Name;
+            string validName = ValidateName(name, id);
+            if (string.Equals(category.Name, validName, StringComparison.CurrentCultureIgnoreCase))
+                throw new BusinessException(Messages.UnchangedValues);
+
+            category.Name = validName;
             _categoryRepository.Update(category);
         }
 
@@ -74,9 +79,13 @@ namespace ShopApp.Application.Services
             return _categoryRepository.GetAll();
         }
 
-        public List<Category> SortCategoriesByName()
+        public List<Category> SortCategoriesByName(bool descending = false)
         {
-            return GetAllCategories().OrderBy(category => category.Name , StringComparer.CurrentCultureIgnoreCase).ToList();
+            var categories = GetAllCategories();
+            var comparer = StringComparer.CurrentCultureIgnoreCase;
+            return (descending
+                ? categories.OrderByDescending(category => category.Name, comparer)
+                : categories.OrderBy(category => category.Name, comparer)).ToList();
         }
 
         public List<Category> SearchCategoriesByName(string text)

@@ -10,7 +10,7 @@ public interface IProductService
     void DeleteProductById(int id);
     void UpdateProduct(int id, string name, int count, decimal price, int categoryId);
     List<Product> GetAllProducts();
-    List<Product> SortProductsByPrice();
+    List<Product> SortProductsByPrice(bool descending = false);
     List<Product> SearchProductsByName(string text);
     List<Product> FilterProductsByCategoryName(string categoryName);
 }
