@@ -1,14 +1,22 @@
 using ShopApp.Application.Constants;
+using ShopApp.Application.Helpers;
+using ShopApp.ConsoleApp.Helpers;
 using ShopApp.Application.Services;
-using ShopApp.Application.Interfaces.Services;
 using ShopApp.ConsoleApp.UI.Components;
 
 namespace ShopApp.ConsoleApp.Controllers;
 
 internal sealed class CategoryController(ICategoryService service)
 {
+    public bool HasCategories => service.GetAllCategories().Count > 0;
+
     public void Execute(MenuOption operation)
     {
+        var all = service.GetAllCategories();
+        Table.ShowCategories(all);
+        if (operation == MenuOption.GetAllCategories || (all.Count == 0 && operation != MenuOption.CreateCategory))
+            return;
+
         switch (operation)
         {
             case MenuOption.CreateCategory:
@@ -17,7 +25,7 @@ internal sealed class CategoryController(ICategoryService service)
                 break;
             case MenuOption.UpdateCategory:
                 var existing = ConsoleInput.ReadInteger("Kateqoriya Id", service.GetCategoryById);
-                string name = ConsoleInput.ReadName(existing.Name, value => service.ValidateName(value, existing.Id));
+                string name = ConsoleInput.Read("Yeni ad", value => service.ValidateName(value, existing.Id));
                 service.UpdateCategory(existing.Id, name);
                 Console.WriteLine("Kateqoriya yeniləndi.");
                 break;
@@ -29,13 +37,10 @@ internal sealed class CategoryController(ICategoryService service)
                 Table.ShowCategories([ConsoleInput.ReadInteger("Kateqoriya Id", service.GetCategoryById)]);
                 break;
             case MenuOption.SortCategoriesByName:
-                Table.ShowCategories(service.SortCategoriesByName());
+                Table.ShowCategories(service.SortCategoriesByName(ConsoleInput.ReadDescending("A-dan Z-yə", "Z-dən A-ya")));
                 break;
             case MenuOption.SearchCategoriesByName:
                 Table.ShowCategories(service.SearchCategoriesByName(ConsoleInput.Read("Axtarış", text => ShopValidation.RequiredText(text, Messages.EmptySearchText))), "Uyğun kateqoriya tapılmadı.");
-                break;
-            case MenuOption.GetAllCategories:
-                Table.ShowCategories(service.GetAllCategories());
                 break;
         }
     }

@@ -1,6 +1,7 @@
 using ShopApp.Application.Constants;
+using ShopApp.Application.Helpers;
+using ShopApp.ConsoleApp.Helpers;
 using ShopApp.Application.Services;
-using ShopApp.Application.Interfaces.Services;
 using ShopApp.ConsoleApp.UI.Components;
 
 namespace ShopApp.ConsoleApp.Controllers;
@@ -9,6 +10,14 @@ internal sealed class ProductController(IProductService service, ICategoryServic
 {
     public void Execute(MenuOption operation)
     {
+        var all = service.GetAllProducts();
+        Table.ShowProducts(all);
+        if (operation == MenuOption.GetAllProducts || (all.Count == 0 && operation != MenuOption.CreateProduct))
+            return;
+
+        if (operation is MenuOption.CreateProduct or MenuOption.UpdateProduct or MenuOption.FilterProductsByCategoryName)
+            Table.ShowCategories(categories.GetAllCategories());
+
         switch (operation)
         {
             case MenuOption.CreateProduct:
@@ -37,10 +46,7 @@ internal sealed class ProductController(IProductService service, ICategoryServic
                 Table.ShowProducts(service.FilterProductsByCategoryName(ConsoleInput.Read("Kateqoriya adı", text => ShopValidation.RequiredText(text, Messages.EmptyCategoryName))), "Uyğun məhsul tapılmadı.");
                 break;
             case MenuOption.SortProductsByPrice:
-                Table.ShowProducts(service.SortProductsByPrice());
-                break;
-            case MenuOption.GetAllProducts:
-                Table.ShowProducts(service.GetAllProducts());
+                Table.ShowProducts(service.SortProductsByPrice(ConsoleInput.ReadDescending("ucuzdan bahaya", "bahadan ucuza")));
                 break;
         }
     }

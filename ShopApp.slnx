@@ -1,4 +1,25 @@
 <Solution>
+  <Folder Name="/Shared/" />
+  <Folder Name="/Shared/Constants/">
+    <File Path="Shared/Constants/ConsoleColors.cs" />
+    <File Path="Shared/Constants/Messages.cs" />
+  </Folder>
+  <Folder Name="/Shared/Extensions/">
+    <File Path="Shared/Extensions/ConsoleExtensions.cs" />
+    <File Path="Shared/Extensions/StringExtensions.cs" />
+  </Folder>
+  <Folder Name="/Shared/Helpers/">
+    <File Path="Shared/Helpers/ConsoleInput.cs" />
+    <File Path="Shared/Helpers/ShopValidation.cs" />
+  </Folder>
+  <Folder Name="/Shared/Repositories/">
+    <File Path="Shared/Repositories/CategoryRepository.cs" />
+    <File Path="Shared/Repositories/ICategoryRepository.cs" />
+    <File Path="Shared/Repositories/IProductRepository.cs" />
+    <File Path="Shared/Repositories/IRepository.cs" />
+    <File Path="Shared/Repositories/ProductRepository.cs" />
+    <File Path="Shared/Repositories/Repository.cs" />
+  </Folder>
   <Project Path="ShopApp.Domain/ShopApp.Domain.csproj" />
   <Project Path="ShopApp.Application/ShopApp.Application.csproj" />
   <Project Path="ShopApp.Infrastructure/ShopApp.Infrastructure.csproj" />

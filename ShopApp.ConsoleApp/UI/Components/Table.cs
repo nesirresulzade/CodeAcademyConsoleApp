@@ -66,7 +66,7 @@ namespace ShopApp.ConsoleApp.UI.Components
 
             Console.WriteLine(
                 $"{"ID",-5} {"Name",-20} {"Count",-8} " +
-                $"{"Price",-15} {"Category",-20}"
+                $"{"Price",-15} {"Category",-20} Created Date"
             );
 
             Console.WriteLine(new string('─', 85));

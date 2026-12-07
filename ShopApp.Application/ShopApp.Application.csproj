@@ -8,4 +8,12 @@
   <ItemGroup>
     <ProjectReference Include="../ShopApp.Domain/ShopApp.Domain.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/Constants/Messages.cs" Visible="false" />
+    <Compile Include="../Shared/Extensions/StringExtensions.cs" Visible="false" />
+    <Compile Include="../Shared/Helpers/ShopValidation.cs" Visible="false" />
+    <Compile Include="../Shared/Repositories/IRepository.cs" Visible="false" />
+    <Compile Include="../Shared/Repositories/ICategoryRepository.cs" Visible="false" />
+    <Compile Include="../Shared/Repositories/IProductRepository.cs" Visible="false" />
+  </ItemGroup>
 </Project>

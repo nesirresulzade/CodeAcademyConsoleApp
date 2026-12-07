@@ -1,7 +1,7 @@
 using ShopApp.Application.Constants;
 using ShopApp.Application.Exceptions;
 
-namespace ShopApp.Application.Services;
+namespace ShopApp.Application.Helpers;
 
 public static class ShopValidation
 {

@@ -5,7 +5,7 @@ namespace ShopApp.ConsoleApp.UI.Components
 {
     public static class Menu
     {
-        public static void Show()
+        public static void Show(bool hasCategories)
         {
             Header.Show("MAIN MENU");
 
@@ -21,16 +21,19 @@ namespace ShopApp.ConsoleApp.UI.Components
 
             Console.WriteLine();
 
-            Console.WriteLine("PRODUCT MANAGEMENT".WithColor(ConsoleColors.Secondary));
+            if (hasCategories)
+            {
+                Console.WriteLine("PRODUCT MANAGEMENT".WithColor(ConsoleColors.Secondary));
 
-            Console.WriteLine($"{(int)MenuOption.CreateProduct:D2}. Create product");
-            Console.WriteLine($"{(int)MenuOption.UpdateProduct:D2}. Update product");
-            Console.WriteLine($"{(int)MenuOption.DeleteProductById:D2}. Delete product by ID");
-            Console.WriteLine($"{(int)MenuOption.GetProductById:D2}. Get product by ID");
-            Console.WriteLine($"{(int)MenuOption.SearchProductsByName:D2}. Search products by name");
-            Console.WriteLine($"{(int)MenuOption.FilterProductsByCategoryName:D2}. Filter products by category");
-            Console.WriteLine($"{(int)MenuOption.SortProductsByPrice:D2}. Sort products by price");
-            Console.WriteLine($"{(int)MenuOption.GetAllProducts:D2}. Get all products");
+                Console.WriteLine($"{(int)MenuOption.CreateProduct:D2}. Create product");
+                Console.WriteLine($"{(int)MenuOption.UpdateProduct:D2}. Update product");
+                Console.WriteLine($"{(int)MenuOption.DeleteProductById:D2}. Delete product by ID");
+                Console.WriteLine($"{(int)MenuOption.GetProductById:D2}. Get product by ID");
+                Console.WriteLine($"{(int)MenuOption.SearchProductsByName:D2}. Search products by name");
+                Console.WriteLine($"{(int)MenuOption.FilterProductsByCategoryName:D2}. Filter products by category");
+                Console.WriteLine($"{(int)MenuOption.SortProductsByPrice:D2}. Sort products by price");
+                Console.WriteLine($"{(int)MenuOption.GetAllProducts:D2}. Get all products");
+            }
 
             Console.WriteLine();
 
@@ -38,7 +41,7 @@ namespace ShopApp.ConsoleApp.UI.Components
 
             Console.WriteLine();
 
-            Console.Write("Select operation: ".WithColor(ConsoleColors.Success));
+            Console.WriteLine("Əməliyyat zamanı menyuya qayıtmaq üçün Esc düyməsini basın.");
         }
     }
 }
