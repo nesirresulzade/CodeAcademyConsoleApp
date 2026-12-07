@@ -7,16 +7,17 @@ namespace ShopApp.ConsoleApp.Helpers;
 
 internal static class ConsoleInput
 {
-    public static T Read<T>(string prompt, Func<string, T> validate)
+    public static T Read<T>(string prompt, Func<string, T> validate) =>
+        Read(prompt, validate, c => char.IsLetterOrDigit(c) || c == ' ');
+
+    private static T Read<T>(string prompt, Func<string, T> validate, Func<char, bool> allowed)
     {
         while (true)
         {
             Console.Write($"{prompt}: ");
-            string value = ReadLine();
-
             try
             {
-                return validate(value);
+                return validate(ReadLine(allowed));
             }
             catch (Exception error) when (error is BusinessException or FormatException)
             {
@@ -25,12 +26,13 @@ internal static class ConsoleInput
         }
     }
 
-    private static string ReadLine()
+    private static string ReadLine(Func<char, bool> allowed)
     {
         if (Console.IsInputRedirected)
         {
             string line = Console.ReadLine() ?? throw new EndOfStreamException();
-            if (line.Contains('\u001b')) throw new OperationCanceledException();
+            if (line == "\u001b") throw new OperationCanceledException();
+            if (!line.All(allowed)) throw new FormatException("Bu sahədə icazə verilməyən simvol var.");
             return line;
         }
 
@@ -38,6 +40,9 @@ internal static class ConsoleInput
         while (true)
         {
             var key = Console.ReadKey(intercept: true);
+            if ((key.Modifiers & (ConsoleModifiers.Control | ConsoleModifiers.Alt)) != 0)
+                continue;
+
             switch (key.Key)
             {
                 case ConsoleKey.Escape:
@@ -51,7 +56,7 @@ internal static class ConsoleInput
                     Console.Write("\b \b");
                     break;
                 default:
-                    if (!char.IsControl(key.KeyChar))
+                    if (allowed(key.KeyChar))
                     {
                         input.Append(key.KeyChar);
                         Console.Write(key.KeyChar);
@@ -67,18 +72,19 @@ internal static class ConsoleInput
             "1" => false,
             "2" => true,
             _ => throw new FormatException("1 və ya 2 daxil edin.")
-        });
+        }, char.IsAsciiDigit);
 
     public static T ReadInteger<T>(string prompt, Func<int, T> validate) =>
         Read(prompt, text => int.TryParse(text, out int value)
             ? validate(value)
-            : throw new FormatException($"{prompt} tam ədəd olmalıdır."));
+            : throw new FormatException($"{prompt} tam ədəd olmalıdır."), char.IsAsciiDigit);
 
     public static decimal ReadPrice() => Read("Qiymət", text =>
-        decimal.TryParse(text, NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign,
+        decimal.TryParse(text, NumberStyles.AllowDecimalPoint,
             CultureInfo.CurrentCulture, out decimal value)
             ? ShopValidation.Price(value)
-            : throw new FormatException("Qiymət ədəd olmalıdır."));
+            : throw new FormatException("Qiymət ədəd olmalıdır."),
+        c => char.IsAsciiDigit(c) || CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator.Contains(c));
 
     public static string ReadName(string current, Func<string, string> validate) =>
         Read($"Yeni ad (Enter ilə «{current}» saxlanılır)", text => text.Length == 0 ? current : validate(text));

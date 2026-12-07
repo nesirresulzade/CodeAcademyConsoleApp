@@ -1,5 +1,6 @@
 using ShopApp.Application.Exceptions;
 using ShopApp.ConsoleApp.Controllers;
+using ShopApp.ConsoleApp.Helpers;
 using ShopApp.ConsoleApp.UI.Animations;
 using ShopApp.ConsoleApp.UI.Components;
 
@@ -9,6 +10,7 @@ internal sealed class ConsoleMenu(CategoryController categories, ProductControll
 {
     public void Run()
     {
+        if (Console.IsInputRedirected) Console.InputEncoding = System.Text.Encoding.UTF8;
         Console.OutputEncoding = new System.Text.UTF8Encoding(false);
         if (!Console.IsInputRedirected && !Console.IsOutputRedirected)
         {
@@ -18,24 +20,37 @@ internal sealed class ConsoleMenu(CategoryController categories, ProductControll
             Console.Clear();
         }
 
+        bool captureShortcuts = !Console.IsInputRedirected;
+        bool originalControlC = captureShortcuts && Console.TreatControlCAsInput;
+        try
+        {
+            if (captureShortcuts) Console.TreatControlCAsInput = true;
+            RunMenu();
+        }
+        finally
+        {
+            if (captureShortcuts) Console.TreatControlCAsInput = originalControlC;
+        }
+    }
+
+    private void RunMenu()
+    {
         using var topLine = TopLineAnimation.Start();
         while (true)
         {
             bool hasCategories = categories.HasCategories;
             Menu.Show(hasCategories);
-            string? input = Console.ReadLine();
-            if (input is null) return;
-            if (!int.TryParse(input, out int number) || !Enum.IsDefined((MenuOption)number) ||
-                (!hasCategories && number >= (int)MenuOption.CreateProduct))
-            {
-                Console.WriteLine("Menyuda göstərilən əməliyyat nömrələrindən birini daxil edin.");
-                continue;
-            }
-
-            var operation = (MenuOption)number;
-            if (operation == MenuOption.Exit) return;
             try
             {
+                var operation = ConsoleInput.ReadInteger("Əməliyyatı seçin", number =>
+                {
+                    var option = (MenuOption)number;
+                    if (!Enum.IsDefined(option) || (!hasCategories && option >= MenuOption.CreateProduct))
+                        throw new FormatException("Menyuda göstərilən əməliyyat nömrələrindən birini daxil edin.");
+                    return option;
+                });
+
+                if (operation == MenuOption.Exit) return;
                 if (operation <= MenuOption.GetAllCategories)
                     categories.Execute(operation);
                 else

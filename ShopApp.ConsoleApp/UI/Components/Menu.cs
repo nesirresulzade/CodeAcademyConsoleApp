@@ -42,7 +42,6 @@ namespace ShopApp.ConsoleApp.UI.Components
             Console.WriteLine();
 
             Console.WriteLine("Əməliyyat zamanı menyuya qayıtmaq üçün Esc düyməsini basın.");
-            Console.Write("Select operation: ".WithColor(ConsoleColors.Success));
         }
     }
 }
