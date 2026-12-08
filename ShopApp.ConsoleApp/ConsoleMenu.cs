@@ -17,7 +17,6 @@ internal sealed class ConsoleMenu(CategoryController categories, ProductControll
             WelcomeAnimation.Show();
             LoadingAnimation.Show("Loading ShopApp");
             LoadingAnimation.ShowProgress();
-            Console.Clear();
         }
 
         bool captureShortcuts = !Console.IsInputRedirected;
@@ -35,7 +34,6 @@ internal sealed class ConsoleMenu(CategoryController categories, ProductControll
 
     private void RunMenu()
     {
-        using var topLine = TopLineAnimation.Start();
         while (true)
         {
             bool hasCategories = categories.HasCategories;

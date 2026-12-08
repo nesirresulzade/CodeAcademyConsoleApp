@@ -6,8 +6,6 @@ namespace ShopApp.ConsoleApp.UI.Animations
     {
         public static void Show()
         {
-            Console.Clear();
-
             string logo = @"
  ____  _   _  ___  ____   _    ____  ____
 / ___|| | | |/ _ \|  _ \ / \  |  _ \|  _ \

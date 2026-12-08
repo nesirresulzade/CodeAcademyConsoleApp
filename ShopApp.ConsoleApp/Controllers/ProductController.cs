@@ -24,17 +24,20 @@ internal sealed class ProductController(IProductService service, ICategoryServic
                 var product = service.CreateProduct(ConsoleInput.Read("Ad", name => service.ValidateName(name)),
                     ConsoleInput.ReadInteger("Say", ShopValidation.Count), ConsoleInput.ReadPrice(), ConsoleInput.ReadInteger("Kateqoriya Id", categories.GetCategoryById).Id);
                 Table.ShowProducts([product]);
+                Console.WriteLine($"Məhsul «{product.Name}» uğurla yaradıldı (Id {product.Id}).");
                 break;
             case MenuOption.UpdateProduct:
                 var existing = ConsoleInput.ReadInteger("Məhsul Id", service.GetProductById);
                 string name = ConsoleInput.ReadName(existing.Name, value => service.ValidateName(value, existing.Id));
-                service.UpdateProduct(existing.Id, name,
-                    ConsoleInput.ReadInteger("Say", ShopValidation.Count), ConsoleInput.ReadPrice(), ConsoleInput.ReadInteger("Kateqoriya Id", categories.GetCategoryById).Id);
-                Console.WriteLine("Məhsul yeniləndi.");
+                int count = ConsoleInput.ReadInteger("Say", ShopValidation.Count, existing.Count);
+                decimal price = ConsoleInput.ReadPrice(existing.Price);
+                var category = ConsoleInput.ReadInteger("Kateqoriya Id", categories.GetCategoryById, existing.Category.Id);
+                service.UpdateProduct(existing.Id, name, count, price, category.Id);
+                Console.WriteLine("Məhsul uğurla yeniləndi.");
                 break;
             case MenuOption.DeleteProductById:
                 ConsoleInput.ReadIdAndExecute("Məhsul Id", service.DeleteProductById);
-                Console.WriteLine("Məhsul silindi.");
+                Console.WriteLine("Məhsul uğurla silindi.");
                 break;
             case MenuOption.GetProductById:
                 Table.ShowProducts([ConsoleInput.ReadInteger("Məhsul Id", service.GetProductById)]);
