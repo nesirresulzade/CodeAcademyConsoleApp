@@ -2,10 +2,9 @@ namespace ShopApp.Domain.Models
 {
     public abstract class BaseEntity
     {
-        private static int _counter;
-        protected BaseEntity()
+        protected BaseEntity(int id)
         {
-            Id = Interlocked.Increment(ref _counter);
+            Id = id;
         }
 
         public int Id { get; }

@@ -4,7 +4,9 @@ namespace ShopApp.Domain.Models
 {
     public class Category : BaseEntity
     {
-        public Category(string name)
+        private static int _counter;
+
+        public Category(string name) : base(Interlocked.Increment(ref _counter))
         {
             Name = name;
         }

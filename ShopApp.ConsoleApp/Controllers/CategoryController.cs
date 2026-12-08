@@ -22,16 +22,17 @@ internal sealed class CategoryController(ICategoryService service)
             case MenuOption.CreateCategory:
                 var category = service.CreateCategory(ConsoleInput.Read("Ad", name => service.ValidateName(name)));
                 Table.ShowCategories([category]);
+                Console.WriteLine($"Kateqoriya «{category.Name}» uğurla yaradıldı (Id {category.Id}).");
                 break;
             case MenuOption.UpdateCategory:
                 var existing = ConsoleInput.ReadInteger("Kateqoriya Id", service.GetCategoryById);
-                string name = ConsoleInput.Read("Yeni ad", value => service.ValidateName(value, existing.Id));
+                string name = ConsoleInput.ReadName(existing.Name, value => service.ValidateName(value, existing.Id));
                 service.UpdateCategory(existing.Id, name);
-                Console.WriteLine("Kateqoriya yeniləndi.");
+                Console.WriteLine("Kateqoriya uğurla yeniləndi.");
                 break;
             case MenuOption.DeleteCategoryById:
                 ConsoleInput.ReadIdAndExecute("Kateqoriya Id", service.DeleteCategoryById);
-                Console.WriteLine("Kateqoriya silindi.");
+                Console.WriteLine("Kateqoriya uğurla silindi.");
                 break;
             case MenuOption.GetCategoryById:
                 Table.ShowCategories([ConsoleInput.ReadInteger("Kateqoriya Id", service.GetCategoryById)]);
