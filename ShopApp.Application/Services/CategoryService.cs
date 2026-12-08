@@ -1,7 +1,6 @@
 using ShopApp.Application.Helpers;
 using ShopApp.Application.Constants;
 using ShopApp.Application.Exceptions;
-using ShopApp.Application.Extensions;
 using ShopApp.Application.Interfaces.Repository;
 using ShopApp.Domain.Models;
 
@@ -22,7 +21,7 @@ namespace ShopApp.Application.Services
         {
             string validName = ShopValidation.CategoryName(name);
             if (_categoryRepository.GetAll().Any(category => category.Id != currentId &&
-                string.Equals(category.Name, validName, StringComparison.CurrentCultureIgnoreCase)))
+                string.Equals(category.Name, validName, StringComparison.OrdinalIgnoreCase)))
             {
                 throw new BusinessException(Messages.DuplicateCategoryName);
             }
@@ -52,7 +51,7 @@ namespace ShopApp.Application.Services
             var category = GetCategoryById(id);
             if (string.IsNullOrEmpty(name)) name = category.Name;
             string validName = ValidateName(name, id);
-            if (string.Equals(category.Name, validName, StringComparison.CurrentCultureIgnoreCase))
+            if (string.Equals(category.Name, validName, StringComparison.OrdinalIgnoreCase))
                 throw new BusinessException(Messages.UnchangedValues);
 
             category.Name = validName;
@@ -80,7 +79,7 @@ namespace ShopApp.Application.Services
         public List<Category> SortCategoriesByName(bool descending = false)
         {
             var categories = GetAllCategories();
-            var comparer = StringComparer.CurrentCultureIgnoreCase;
+            var comparer = StringComparer.OrdinalIgnoreCase;
             return (descending
                 ? categories.OrderByDescending(category => category.Name, comparer)
                 : categories.OrderBy(category => category.Name, comparer)).ToList();
@@ -88,15 +87,11 @@ namespace ShopApp.Application.Services
 
         public List<Category> SearchCategoriesByName(string text)
         {
-            if (text.IsBlank())
-            {
-                throw new BusinessException(Messages.EmptySearchText);
-            }
-            string searchText = text.Trim();
+            string searchText = ShopValidation.RequiredText(text, Messages.EmptySearchText);
 
             return GetAllCategories().
                 Where(category=> category.Name.Contains(
-                searchText,StringComparison.CurrentCultureIgnoreCase))
+                searchText,StringComparison.OrdinalIgnoreCase))
                 .ToList();
         }
 

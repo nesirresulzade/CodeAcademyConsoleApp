@@ -8,7 +8,7 @@ namespace ShopApp.ConsoleApp.Helpers;
 internal static class ConsoleInput
 {
     public static T Read<T>(string prompt, Func<string, T> validate) =>
-        Read(prompt, validate, c => char.IsLetterOrDigit(c) || c == ' ');
+        Read($"{prompt} [ingilis əlifbası: A-Z, a-z]", validate, c => char.IsLetterOrDigit(c) || c == ' ');
 
     private static T Read<T>(string prompt, Func<string, T> validate, Func<char, bool> allowed)
     {
@@ -17,7 +17,9 @@ internal static class ConsoleInput
             Console.Write($"{prompt}: ");
             try
             {
-                return validate(ReadLine(allowed));
+                string line = ReadLine();
+                if (!line.All(allowed)) throw new FormatException("Bu sahədə icazə verilməyən simvol var.");
+                return validate(line);
             }
             catch (Exception error) when (error is BusinessException or FormatException)
             {
@@ -26,13 +28,12 @@ internal static class ConsoleInput
         }
     }
 
-    private static string ReadLine(Func<char, bool> allowed)
+    private static string ReadLine()
     {
         if (Console.IsInputRedirected)
         {
             string line = Console.ReadLine() ?? throw new EndOfStreamException();
             if (line == "\u001b") throw new OperationCanceledException();
-            if (!line.All(allowed)) throw new FormatException("Bu sahədə icazə verilməyən simvol var.");
             return line;
         }
 
@@ -56,7 +57,7 @@ internal static class ConsoleInput
                     Console.Write("\b \b");
                     break;
                 default:
-                    if (allowed(key.KeyChar))
+                    if (!char.IsControl(key.KeyChar))
                     {
                         input.Append(key.KeyChar);
                         Console.Write(key.KeyChar);
@@ -94,13 +95,13 @@ internal static class ConsoleInput
             ? validate(value)
             : throw new FormatException($"{prompt} tam ədəd olmalıdır."), char.IsAsciiDigit, current?.ToString());
 
-    public static decimal ReadPrice(decimal? current = null) => ReadNumber("Qiymət", text =>
+    public static decimal ReadPrice(decimal? current = null) => ReadNumber("Qiymət (məsələn, 12.50)", text =>
         decimal.TryParse(text, NumberStyles.AllowDecimalPoint,
-            CultureInfo.CurrentCulture, out decimal value)
+            CultureInfo.InvariantCulture, out decimal value)
             ? ShopValidation.Price(value)
             : throw new FormatException("Qiymət ədəd olmalıdır."),
-        c => char.IsAsciiDigit(c) || CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator.Contains(c),
-        current?.ToString());
+        c => char.IsAsciiDigit(c) || c == '.',
+        current?.ToString(CultureInfo.InvariantCulture));
 
     public static string ReadName(string current, Func<string, string> validate) =>
         Read(UpdatePrompt("Yeni ad", current), text => string.IsNullOrWhiteSpace(text) ? current : validate(text));

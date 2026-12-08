@@ -2,7 +2,6 @@ using ShopApp.Application.Helpers;
 using ShopApp.Application.Interfaces.Repository;
 using ShopApp.Application.Constants;
 using ShopApp.Application.Exceptions;
-using ShopApp.Application.Extensions;
 using ShopApp.Domain.Models;
 
 namespace ShopApp.Application.Services
@@ -22,7 +21,7 @@ namespace ShopApp.Application.Services
         {
             string validName = ShopValidation.ProductName(name);
             if (_productRepository.GetAll().Any(product => product.Id != currentId &&
-                string.Equals(product.Name, validName, StringComparison.CurrentCultureIgnoreCase)))
+                string.Equals(product.Name, validName, StringComparison.OrdinalIgnoreCase)))
             {
                 throw new BusinessException(Messages.DuplicateProductName);
             }
@@ -77,7 +76,7 @@ namespace ShopApp.Application.Services
             string validName = ValidateName(name, id);
             var category = ValidateProductDetails(count, price, categoryId);
 
-            if (string.Equals(product.Name, validName, StringComparison.CurrentCultureIgnoreCase) &&
+            if (string.Equals(product.Name, validName, StringComparison.OrdinalIgnoreCase) &&
                 product.Count == count && product.Price == price && product.Category.Id == categoryId)
                 throw new BusinessException(Messages.UnchangedValues);
 
@@ -104,30 +103,20 @@ namespace ShopApp.Application.Services
 
         public List<Product> SearchProductsByName(string text)
         {
-            if (text.IsBlank())
-            {
-                throw new BusinessException(Messages.EmptySearchText);
-            }
-
-            string searchtext = text.Trim();
+            string searchtext = ShopValidation.RequiredText(text, Messages.EmptySearchText);
             return GetAllProducts()
                 .Where(product=>product.Name.Contains(
-                 searchtext, StringComparison.CurrentCultureIgnoreCase))
+                 searchtext, StringComparison.OrdinalIgnoreCase))
                 .ToList();
         }
 
         public List<Product> FilterProductsByCategoryName(string categoryName)
         {
-            if (categoryName.IsBlank())
-            {
-                throw new BusinessException(Messages.EmptyCategoryName);
-            }
-
-            string name = categoryName.Trim();
+            string name = ShopValidation.CategoryName(categoryName);
 
             return GetAllProducts()
                 .Where(product=> string.Equals(
-                    product.Category.Name,name , StringComparison.CurrentCultureIgnoreCase))
+                    product.Category.Name,name , StringComparison.OrdinalIgnoreCase))
                 .ToList();
         }
     }

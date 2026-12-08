@@ -1,5 +1,6 @@
 using ShopApp.Application.Constants;
 using ShopApp.Application.Exceptions;
+using ShopApp.Application.Extensions;
 
 namespace ShopApp.Application.Helpers;
 
@@ -7,7 +8,9 @@ public static class ShopValidation
 {
     public static string RequiredText(string value, string message)
     {
-        if (string.IsNullOrWhiteSpace(value)) throw new BusinessException(message);
+        if (value.IsBlank()) throw new BusinessException(message);
+        if (value.Any(c => !char.IsAsciiLetterOrDigit(c) && c != ' '))
+            throw new BusinessException(Messages.InvalidTextCharacters);
         return value.Trim();
     }
 

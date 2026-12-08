@@ -46,7 +46,7 @@ internal sealed class ProductController(IProductService service, ICategoryServic
                 Table.ShowProducts(service.SearchProductsByName(ConsoleInput.Read("Axtarış", text => ShopValidation.RequiredText(text, Messages.EmptySearchText))), "Uyğun məhsul tapılmadı.");
                 break;
             case MenuOption.FilterProductsByCategoryName:
-                Table.ShowProducts(service.FilterProductsByCategoryName(ConsoleInput.Read("Kateqoriya adı", text => ShopValidation.RequiredText(text, Messages.EmptyCategoryName))), "Uyğun məhsul tapılmadı.");
+                Table.ShowProducts(service.FilterProductsByCategoryName(ConsoleInput.Read("Kateqoriya adı", ShopValidation.CategoryName)), "Uyğun məhsul tapılmadı.");
                 break;
             case MenuOption.SortProductsByPrice:
                 Table.ShowProducts(service.SortProductsByPrice(ConsoleInput.ReadDescending("ucuzdan bahaya", "bahadan ucuza")));

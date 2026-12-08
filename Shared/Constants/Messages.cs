@@ -4,6 +4,7 @@ namespace ShopApp.Application.Constants
 {
     public static class Messages
     {
+        public const string InvalidTextCharacters = "Yalnız ingilis hərfləri (A-Z, a-z), rəqəm və boşluq istifadə edilə bilər.";
         public const string EmptyCategoryName = "Kateqoriya adi bos ola bilmez.";
         public const string EmptySearchText = "Axtarıs metni bos ola bilmez.";
         public const string UnchangedValues = "Eyni dəyərləri daxil etmisiniz. Ən azı bir dəyəri dəyişin.";
