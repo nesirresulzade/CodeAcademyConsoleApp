@@ -1,4 +1,3 @@
-using ShopApp.Application.Constants;
 using ShopApp.Application.Helpers;
 using ShopApp.ConsoleApp.Helpers;
 using ShopApp.Application.Services;
@@ -43,7 +42,10 @@ internal sealed class ProductController(IProductService service, ICategoryServic
                 Table.ShowProducts([ConsoleInput.ReadInteger("Məhsul Id", service.GetProductById)]);
                 break;
             case MenuOption.SearchProductsByName:
-                Table.ShowProducts(service.SearchProductsByName(ConsoleInput.Read("Axtarış", text => ShopValidation.RequiredText(text, Messages.EmptySearchText))), "Uyğun məhsul tapılmadı.");
+                string searchText = ConsoleInput.Read("Axtarış", text => text);
+                Table.ShowProducts(string.IsNullOrWhiteSpace(searchText)
+                    ? service.GetAllProducts()
+                    : service.SearchProductsByName(searchText), "Uyğun məhsul tapılmadı.");
                 break;
             case MenuOption.FilterProductsByCategoryName:
                 Table.ShowProducts(service.FilterProductsByCategoryName(ConsoleInput.Read("Kateqoriya adı", ShopValidation.CategoryName)), "Uyğun məhsul tapılmadı.");

@@ -1,5 +1,3 @@
-using ShopApp.Application.Constants;
-using ShopApp.Application.Helpers;
 using ShopApp.ConsoleApp.Helpers;
 using ShopApp.Application.Services;
 using ShopApp.ConsoleApp.UI.Components;
@@ -41,7 +39,10 @@ internal sealed class CategoryController(ICategoryService service)
                 Table.ShowCategories(service.SortCategoriesByName(ConsoleInput.ReadDescending("A-dan Z-yə", "Z-dən A-ya")));
                 break;
             case MenuOption.SearchCategoriesByName:
-                Table.ShowCategories(service.SearchCategoriesByName(ConsoleInput.Read("Axtarış", text => ShopValidation.RequiredText(text, Messages.EmptySearchText))), "Uyğun kateqoriya tapılmadı.");
+                string searchText = ConsoleInput.Read("Axtarış", text => text);
+                Table.ShowCategories(string.IsNullOrWhiteSpace(searchText)
+                    ? service.GetAllCategories()
+                    : service.SearchCategoriesByName(searchText), "Uyğun kateqoriya tapılmadı.");
                 break;
         }
     }
